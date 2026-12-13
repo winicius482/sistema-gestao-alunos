@@ -26,10 +26,10 @@ A escola armazenava todos os dados das crianças em pastas físicas e armários.
 ## 📁 Estrutura do projeto
 
 ```
-Sistema-creche/
+sistema-gestao-alunos/
 ├── app.py              # Rotas e lógica de negócio (Flask)
 ├── database.py         # Conexão com o banco MySQL
-├── requeriments.txt    # Dependências Python
+├── requirements.txt    # Dependências Python
 ├── static/             # CSS, JS e imagens
 └── templates/          # Páginas HTML (Jinja2)
     ├── index.html
@@ -52,14 +52,14 @@ Sistema-creche/
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/winicius482/Sistema-creche.git
-cd Sistema-creche
+git clone https://github.com/winicius482/sistema-gestao-alunos.git
+cd sistema-gestao-alunos
 ```
 
 ### 2. Instale as dependências
 
 ```bash
-pip install -r requeriments.txt
+pip install -r requirements.txt
 ```
 
 ### 3. Configure o banco de dados
@@ -122,17 +122,21 @@ CREATE TABLE aluno_responsavel (
 
 ### 4. Configure a conexão
 
-Abra `database.py` e ajuste as credenciais:
+As credenciais do banco são lidas de variáveis de ambiente, para não ficarem expostas no código. Antes de iniciar, defina:
 
-```python
-def conectar():
-    return mysql.connector.connect(
-        host="localhost",
-        user="SEU_USUARIO",
-        password="SUA_SENHA",
-        database="sistema_creche"
-    )
+```bash
+# Linux / macOS
+export DB_USER="seu_usuario"
+export DB_PASSWORD="sua_senha"
+export DB_NAME="sistema_creche"
+
+# Windows (PowerShell)
+$env:DB_USER="seu_usuario"
+$env:DB_PASSWORD="sua_senha"
+$env:DB_NAME="sistema_creche"
 ```
+
+Se não forem definidas, o sistema usa `localhost`, usuário `root` e senha vazia.
 
 ### 5. Inicie o servidor
 
